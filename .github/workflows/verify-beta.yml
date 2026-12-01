@@ -2,6 +2,8 @@ name: Verify VATRA-BETA
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +19,8 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           for script in assets/js/*.js; do node --check "$script"; done
+      - name: Test registered member counter
+        run: node tools/member-count-smoke.mjs
       - name: Test WebP preview generation and fallback
         run: node tools/media-preview-smoke.mjs
       - name: Verify production Supabase cutover

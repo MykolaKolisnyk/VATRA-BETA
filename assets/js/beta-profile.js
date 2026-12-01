@@ -561,7 +561,8 @@ async function readCount(client){
  const target=$("#beta-member-total");
  if(!target)return;
  try{
-  const {count,error}=await client.from("public_profiles")
+  // Registration count is independent of profile visibility and account suspension.
+  const {count,error}=await client.from("member_directory")
    .select("vatra_id",{count:"exact",head:true});
   if(error||!Number.isSafeInteger(count)||count<0)throw error||new Error("Invalid count");
   const formatter=new Intl.NumberFormat("uk-UA");
